@@ -25,6 +25,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | **KerkenezVoice** | Lightweight UI and managment board for Kokoro with advanced tooling. | Open Beta |
 | **KerkenezTicket** | Local, Single computer ticket management program for solo developers that wants to organize their project tickets. | Open Beta |
 | **KerkenezRazer** | Low-overhead native battery telemetry daemon for Razer wireless gear. | Open Beta |
+| **KerkenezSnap** | Faster, lighter drop-in Snipping Tool replacement with 1:1 UI parity and native OS integration. | Open Beta | 
 
 ---
 
