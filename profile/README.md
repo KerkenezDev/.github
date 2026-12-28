@@ -23,7 +23,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | :--- | :--- | :--- | :--- | :--- |
 | **[KerkenezMail](https://github.com/KerkenezDev/KerkenezMail)** | `C#` | Native Win32/.NET 10 email client with full IMAP/SMTP, AES-256-GCM encrypted SQLite cache, `<5 MB` tray daemon, and optional local/cloud AI. | `v1.3.0` | Active |
 | **[KerkenezNews](https://github.com/KerkenezDev/KerkenezNews)** | `C#` | Track the news feeds you want with zero telemetry and optional local summarization. | `v1.2.1` | Active |
-| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | `C#` | Lightweight native Windows KDE Connect daemon (`<8 MB` idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.2.1` | Active |
+| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | `C#` | Lightweight native Windows KDE Connect daemon (`<8 MB` idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.3.1` | Active |
 
 #### Main Desktop Suite (Open Beta)
 
