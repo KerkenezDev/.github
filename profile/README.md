@@ -2,11 +2,13 @@
 
 High-performance, platform-native Windows utilities engineered for zero bloat, mechanical sympathy, and absolute local privacy.
 
+**[kerkenez.dev](https://kerkenez.dev)** · **[Repositories](https://github.com/orgs/KerkenezDev/repositories)**
+
 ---
 
 ### Engineering Principles
 
-* **Platform-Native by Design:** Built exclusively for the Windows NT ecosystem using modern C# / .NET and native C++ / Win32. We do not wrap websites in headless browsers or ship 200 MB of webview runtimes for a tray icon.
+* **Platform-Native by Design:** Built exclusively for the Windows NT ecosystem using modern C# / .NET, Rust, and native C++ / Win32 (with focused Go and Kotlin companions where needed). We do not wrap websites in headless browsers or ship 200 MB of webview runtimes for a tray icon.
 * **Local-First & Offline:** Your credentials, configurations, and data never touch our servers — not that we have a server. Sensitive storage uses Windows DPAPI, AES-256-GCM, or Windows Hello TPM sealing directly on your machine.
 * **System Resource Efficiency:** Background daemons idle in kilobytes or single-digit megabytes, not gigabytes. If an asset exists inside a native Windows binary (like `wpdshext.dll`), we use it rather than bundling duplicate bloat.
 * **Single-File Portability:** Software is distributed as clean single-file executables. Extract, run, and get to work — no complex dependency webs or fragile installers required.
@@ -15,24 +17,36 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 
 ### The Suite
 
-| Project | Description | Latest | Status |
-| :--- | :--- | :--- | :--- |
-| **[KerkenezDesk](https://github.com/KerkenezDev/KerkenezDesk)** | 3D multi-monitor spatial calibration & layout studio with DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open `desk.v1.json` protocol. | `v1.0.0` | Active |
-| **[KerkenezMail](https://github.com/KerkenezDev/KerkenezMail)** | Native Win32/.NET 10 email client with full IMAP/SMTP, AES-256-GCM encrypted SQLite cache, `<5 MB` tray daemon, and optional local/cloud AI. | `v1.3.0` | Active |
-| **[KerkenezNews](https://github.com/KerkenezDev/KerkenezNews)** | Track the news feeds you want with zero telemetry and optional local summarization. | `v1.2.0` | Active |
-| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | Lightweight native Windows KDE Connect daemon (`<8 MB` idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.1.1` | Active |
-| **[KerkenezConnect-Display-Android](https://github.com/KerkenezDev/KerkenezConnect-Display-Android)** | Android companion for Kerkenez Connect's Second Display — turns a tablet/phone into a low-latency wireless/USB Windows monitor with HEVC/H.264, stylus pressure/tilt, and multi-touch. | `v1.1.0` | Active |
-| **[KerkenezGaming](https://github.com/KerkenezDev/KerkenezGaming)** | Monorepo for Kerkenez gaming utilities on Windows (system-tray launcher, click-through party HUD timer overlay, optional native macro engine). | `v1.0.0` | Active |
-| **[summarization-engine](https://github.com/KerkenezDev/summarization-engine)** | Minimal pinned AVX2 + Vulkan `llama.cpp` drop-in inference engine bundled with a fine-tuned Qwen3-1.7B (`IQ4_XS`) model for KerkenezMail and KerkenezNews. | `v1.0.0` | Active |
-| **[KerkenezCalendar](https://github.com/KerkenezDev/KerkenezCalendar)** | Fast, local desktop calendar with mail account sync and agenda planner. | `v0.6.0` | Open Beta |
-| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | Ultra-lightweight pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets). | `v0.5.0` | Open Beta |
-| **[KerkenezTicket](https://github.com/KerkenezDev/KerkenezTicket)** | Local, zero-telemetry, DPAPI-encrypted ticket & issue tracker desktop app and CLI tailored for solo developers. | `v0.3.1` | Open Beta |
-| **[KerkenezSnap](https://github.com/KerkenezDev/KerkenezSnap)** | Lightweight zero-daemon Windows screenshot, markup, WinRT OCR, and GPU screen recorder in C++20 (`~740 KB` standalone EXE). | `v0.2.1` | Open Beta |
-| **[KerkenezMusic](https://github.com/KerkenezDev/KerkenezMusic)** | Native Windows desktop music player with headless playback daemon, Windows Media Foundation DSP, and zero-cloud Daily Mixes. | `v0.2.0` | Open Beta |
-| **[KerkenezUninstaller](https://github.com/KerkenezDev/KerkenezUninstaller)** | Native Win32/.NET 10 uninstaller with 3-tier leftover scanning, Quarantine Vault backups, Hunter Mode, SCM/firewall cleanup, and opt-in CLI/MCP (`kuni`). | `v0.2.0` | Open Beta |
-| **[KerkenezVault](https://github.com/KerkenezDev/KerkenezVault)** | Lightweight native Windows system-tray password vault (.NET 10 NativeAOT) with Bitwarden/Vaultwarden & KeePass (`.kdbx 4.x`) support and Windows Hello TPM sealing. | `v0.1.0` | Open Beta |
-| **[KerkenezSpeech](https://github.com/KerkenezDev/KerkenezSpeech)** | Local lightweight speech-to-text system tray tool with selectable models and sub-MB idle working set goal. | `v0.1.0` | Open Beta |
-| **[KerkenezVoice](https://github.com/KerkenezDev/KerkenezVoice)** | Lightweight UI and management board for Kokoro with advanced tooling. | — | Open Beta |
+| Project | Stack | Description | Latest | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **[KerkenezDesk](https://github.com/KerkenezDev/KerkenezDesk)** | `C#` | 3D multi-monitor spatial calibration & layout studio with DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open `desk.v1.json` protocol. | `v1.0.0` | Active |
+| **[KerkenezMail](https://github.com/KerkenezDev/KerkenezMail)** | `C#` | Native Win32/.NET 10 email client with full IMAP/SMTP, AES-256-GCM encrypted SQLite cache, `<5 MB` tray daemon, and optional local/cloud AI. | `v1.3.0` | Active |
+| **[KerkenezNews](https://github.com/KerkenezDev/KerkenezNews)** | `C#` | Track the news feeds you want with zero telemetry and optional local summarization. | `v1.2.1` | Active |
+| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | `C#` | Lightweight native Windows KDE Connect daemon (`<8 MB` idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.2.1` | Active |
+| **[KerkenezGaming](https://github.com/KerkenezDev/KerkenezGaming)** | `C#` | Monorepo for Kerkenez gaming utilities on Windows (system-tray launcher, click-through party HUD timer overlay, optional native macro engine). | `v1.0.0` | Active |
+| **[KerkenezCalendar](https://github.com/KerkenezDev/KerkenezCalendar)** | `C#` | Fast, local desktop calendar with mail account sync and agenda planner. | `v0.6.0` | Open Beta |
+| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | `C++` | Ultra-lightweight pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets). | `v0.6.0` | Open Beta |
+| **[KerkenezTicket](https://github.com/KerkenezDev/KerkenezTicket)** | `C#` | Local, zero-telemetry, DPAPI-encrypted ticket & issue tracker desktop app and CLI tailored for solo developers. | `v0.3.1` | Open Beta |
+| **[KerkenezSnap](https://github.com/KerkenezDev/KerkenezSnap)** | `C++` | Lightweight zero-daemon Windows screenshot, markup, WinRT OCR, and GPU screen recorder in C++20 (`~740 KB` standalone EXE). | `v0.2.1` | Open Beta |
+| **[KerkenezMental](https://github.com/KerkenezDev/KerkenezMental)** | `C#` | Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline `IQ4_XS` evaluation, and zero-PII coded telemetry reflection. | `v0.2.0` | Open Beta |
+| **[KerkenezMusic](https://github.com/KerkenezDev/KerkenezMusic)** | `C#` | Native Windows desktop music player with headless playback daemon, Windows Media Foundation DSP, and zero-cloud Daily Mixes. | `v0.2.0` | Open Beta |
+| **[KerkenezUninstaller](https://github.com/KerkenezDev/KerkenezUninstaller)** | `C#` | Native Win32/.NET 10 uninstaller with 3-tier leftover scanning, Quarantine Vault backups, Hunter Mode, SCM/firewall cleanup, and opt-in CLI/MCP (`kuni`). | `v0.2.0` | Open Beta |
+| **[KerkenezWindow](https://github.com/KerkenezDev/KerkenezWindow)** | `Rust` | Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 with Win32, Direct2D/DirectComposition, and `desk.v1.json` integration (`<1 MB` idle). | `v0.2.0` | Open Beta |
+| **[KerkenezSound](https://github.com/KerkenezDev/KerkenezSound)** | `Rust` | Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator. | `v0.1.0` | Open Beta |
+| **[KerkenezSpeech](https://github.com/KerkenezDev/KerkenezSpeech)** | `Rust` | Local lightweight speech-to-text system tray tool with selectable models and sub-MB idle working set goal. | `v0.1.0` | Open Beta |
+| **[KerkenezVault](https://github.com/KerkenezDev/KerkenezVault)** | `C#` | Lightweight native Windows system-tray password vault (.NET 10 NativeAOT) with Bitwarden/Vaultwarden & KeePass (`.kdbx 4.x`) support and Windows Hello TPM sealing. | `v0.1.0` | Open Beta |
+| **[KerkenezVoice](https://github.com/KerkenezDev/KerkenezVoice)** | `C#` | Lightweight UI and management board for Kokoro with advanced tooling. | — | Open Beta |
+
+---
+
+### Companion Apps & Engines
+
+| Project | Stack | Description | Latest | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **[KerkenezConnect-Display-Android](https://github.com/KerkenezDev/KerkenezConnect-Display-Android)** | `Kotlin` | Android companion for Kerkenez Connect's Second Display — turns a tablet/phone into a low-latency wireless/USB Windows monitor with HEVC/H.264, stylus pressure/tilt, and multi-touch. | `v1.1.1` | Active |
+| **[evaluation-engine](https://github.com/KerkenezDev/evaluation-engine)** | `C++` | Minimal pinned AVX2 + Vulkan `llama.cpp` (`b10000`) drop-in inference engine bundled with a fine-tuned bilingual EN/TR Qwen3-1.7B (`IQ4_XS`) telemetry encoder for KerkenezMental. | `v1.0.0` | Active |
+| **[summarization-engine](https://github.com/KerkenezDev/summarization-engine)** | `C++` | Minimal pinned AVX2 + Vulkan `llama.cpp` (`b10000`) drop-in inference engine bundled with a fine-tuned Qwen3-1.7B (`IQ4_XS`) model for KerkenezMail and KerkenezNews. | `v1.0.0` | Active |
+| **[KerkenezConnect-Rclone](https://github.com/KerkenezDev/KerkenezConnect-Rclone)** | `Go` | Minimal, security-hardened slim-importer Windows `rclone` engine (local + loopback SFTP + read-only LAN HTTP serve) for Kerkenez Connect LAN Share. | `v0.1.0` | Open Beta |
 
 ---
 
