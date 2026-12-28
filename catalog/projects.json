@@ -1,0 +1,252 @@
+{
+  "$schema": "./projects.schema.json",
+  "org": "KerkenezDev",
+  "website": "https://kerkenez.dev",
+  "excludedRepos": [
+    ".github",
+    "KerkenezDev",
+    "KerkenezCalculator"
+  ],
+  "sections": [
+    {
+      "id": "core",
+      "title": "Core Suite (Active)",
+      "siteTitle": "Core Suite · Active",
+      "gridCols": 3,
+      "readmeGroup": "suite"
+    },
+    {
+      "id": "desktop",
+      "title": "Main Desktop Suite (Open Beta)",
+      "siteTitle": "Main Desktop Suite · Open Beta",
+      "gridCols": 3,
+      "readmeGroup": "suite"
+    },
+    {
+      "id": "specialized",
+      "title": "Specialized & Emerging Tools",
+      "siteTitle": "Specialized & Emerging Tools",
+      "gridCols": 4,
+      "readmeGroup": "suite"
+    },
+    {
+      "id": "companions",
+      "title": "Companion Apps & Engines",
+      "siteTitle": "Companion Apps & Engines",
+      "gridCols": 4,
+      "readmeGroup": "companions"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "KerkenezMail",
+      "name": "Kerkenez Mail",
+      "section": "core",
+      "status": "Active",
+      "slug": "mail",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Native Win32/.NET 10 email client with full IMAP/SMTP, AES-256-GCM encrypted SQLite cache, <5 MB tray daemon, and optional local/cloud AI."
+    },
+    {
+      "repo": "KerkenezNews",
+      "name": "Kerkenez News",
+      "section": "core",
+      "status": "Active",
+      "slug": "news",
+      "applicationCategory": "NewsApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Track the news feeds you want with zero telemetry and optional local summarization."
+    },
+    {
+      "repo": "KerkenezConnect",
+      "name": "Kerkenez Connect",
+      "section": "core",
+      "status": "Active",
+      "slug": "connect",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Lightweight native Windows KDE Connect daemon (<8 MB idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing."
+    },
+    {
+      "repo": "KerkenezCalendar",
+      "name": "Kerkenez Calendar",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "calendar",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Fast, local desktop calendar with mail account sync and agenda planner."
+    },
+    {
+      "repo": "KerkenezTicket",
+      "name": "Kerkenez Ticket",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "ticket",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Local, zero-telemetry, DPAPI-encrypted ticket & issue tracker desktop app and CLI tailored for solo developers."
+    },
+    {
+      "repo": "KerkenezPeripheral",
+      "name": "Kerkenez Peripheral",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "peripheral",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Ultra-lightweight pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets)."
+    },
+    {
+      "repo": "KerkenezMental",
+      "name": "Kerkenez Mental",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "mental",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline IQ4_XS evaluation, and zero-PII coded telemetry reflection."
+    },
+    {
+      "repo": "KerkenezMusic",
+      "name": "Kerkenez Music",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "music",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Native Windows desktop music player with headless playback daemon, Windows Media Foundation DSP, and zero-cloud Daily Mixes."
+    },
+    {
+      "repo": "KerkenezUninstaller",
+      "name": "Kerkenez Uninstaller",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "uninstaller",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Native Win32/.NET 10 uninstaller with 3-tier leftover scanning, Quarantine Vault backups, Hunter Mode, SCM/firewall cleanup, and opt-in CLI/MCP (kuni)."
+    },
+    {
+      "repo": "KerkenezDesk",
+      "name": "Kerkenez Desk",
+      "section": "specialized",
+      "status": "Active",
+      "slug": "desk",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "3D multi-monitor spatial calibration & layout studio with DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open desk.v1.json protocol."
+    },
+    {
+      "repo": "KerkenezGaming",
+      "name": "Kerkenez Gaming",
+      "section": "specialized",
+      "status": "Active",
+      "slug": "gaming",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Monorepo for Kerkenez gaming utilities on Windows (system-tray launcher, click-through party HUD timer overlay, optional native macro engine)."
+    },
+    {
+      "repo": "KerkenezSnap",
+      "name": "Kerkenez Snap",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "snap",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Lightweight zero-daemon Windows screenshot, markup, WinRT OCR, and GPU screen recorder in C++20 (~740 KB standalone EXE)."
+    },
+    {
+      "repo": "KerkenezWindow",
+      "name": "Kerkenez Window",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "window",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 11",
+      "descriptionFallback": "Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 with Win32, Direct2D/DirectComposition, and desk.v1.json integration (<1 MB idle)."
+    },
+    {
+      "repo": "KerkenezSound",
+      "name": "Kerkenez Sound",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "sound",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 11",
+      "descriptionFallback": "Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator."
+    },
+    {
+      "repo": "KerkenezSpeech",
+      "name": "Kerkenez Speech",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "speech",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Local lightweight speech-to-text system tray tool with selectable models and sub-MB idle working set goal."
+    },
+    {
+      "repo": "KerkenezVault",
+      "name": "Kerkenez Vault",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "vault",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Lightweight native Windows system-tray password vault (.NET 10 NativeAOT) with Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support and Windows Hello TPM sealing."
+    },
+    {
+      "repo": "KerkenezVoice",
+      "name": "Kerkenez Voice",
+      "section": "specialized",
+      "status": "Open Beta",
+      "slug": "voice",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Lightweight UI and management board for Kokoro with advanced tooling."
+    },
+    {
+      "repo": "KerkenezConnect-Display-Android",
+      "name": "Kerkenez Display (Android)",
+      "section": "companions",
+      "status": "Active",
+      "slug": "display",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android",
+      "descriptionFallback": "Android companion for Kerkenez Connect's Second Display — turns a tablet/phone into a low-latency wireless/USB Windows monitor with HEVC/H.264, stylus pressure/tilt, and multi-touch."
+    },
+    {
+      "repo": "evaluation-engine",
+      "name": "evaluation-engine",
+      "section": "companions",
+      "status": "Active",
+      "slug": "evaluation-engine",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Minimal pinned AVX2 + Vulkan llama.cpp (b10000) drop-in inference engine bundled with a fine-tuned bilingual EN/TR Qwen3-1.7B (IQ4_XS) telemetry encoder for KerkenezMental."
+    },
+    {
+      "repo": "summarization-engine",
+      "name": "summarization-engine",
+      "section": "companions",
+      "status": "Active",
+      "slug": "summarization-engine",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Minimal pinned AVX2 + Vulkan llama.cpp (b10000) drop-in inference engine bundled with a fine-tuned Qwen3-1.7B (IQ4_XS) model for KerkenezMail and KerkenezNews."
+    },
+    {
+      "repo": "KerkenezConnect-Rclone",
+      "name": "KerkenezConnect-Rclone",
+      "section": "companions",
+      "status": "Open Beta",
+      "slug": "rclone",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Minimal, security-hardened slim-importer Windows rclone engine (local + loopback SFTP + read-only LAN HTTP serve) for Kerkenez Connect LAN Share."
+    }
+  ]
+}

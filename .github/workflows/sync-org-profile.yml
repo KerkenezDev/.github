@@ -1,0 +1,64 @@
+name: Sync Org Profile README
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - catalog/projects.json
+      - scripts/sync-readme.mjs
+      - .github/workflows/sync-org-profile.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sync-org-profile
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync profile/README.md from catalog and GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-readme.mjs
+
+      - name: Commit and push updated profile/README.md
+        id: commit
+        run: |
+          if git diff --quiet profile/README.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "profile/README.md is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md
+          git commit -m "chore(profile): sync suite catalog with GitHub releases"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notify website repository (optional)
+        if: env.WEBSITE_DISPATCH_TOKEN != ''
+        env:
+          WEBSITE_DISPATCH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${WEBSITE_DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/KerkenezDev/KerkenezDev/dispatches \
+            -d '{"event_type":"catalog-updated"}'

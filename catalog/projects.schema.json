@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KerkenezDev/.github/main/catalog/projects.schema.json",
+  "title": "KerkenezDev Project Catalog",
+  "description": "Single source of truth for KerkenezDev organization projects, sections, statuses, and fallback metadata.",
+  "type": "object",
+  "required": ["org", "website", "excludedRepos", "sections", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "org": {
+      "type": "string",
+      "minLength": 1
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "excludedRepos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "siteTitle", "gridCols", "readmeGroup"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "siteTitle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gridCols": {
+            "type": "integer",
+            "enum": [2, 3, 4]
+          },
+          "readmeGroup": {
+            "type": "string",
+            "enum": ["suite", "companions"]
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["repo", "name", "section", "status", "descriptionFallback"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["Active", "Open Beta", "Preview", "Archived"]
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "applicationCategory": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operatingSystem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "descriptionFallback": {
+            "type": "string",
+            "minLength": 1
+          },
+          "descriptionOverride": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stackOverride": {
+            "type": "string",
+            "minLength": 1
+          },
+          "versionOverride": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
