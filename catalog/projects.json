@@ -83,6 +83,16 @@
       "descriptionFallback": "Lightweight native Windows KDE Connect daemon (<8 MB idle) in pure .NET 10 with zero external deps, SMS, notifications, clipboard sync, and Explorer Send-To sharing."
     },
     {
+      "repo": "KerkenezInstaller",
+      "name": "Kerkenez Installer",
+      "section": "core",
+      "status": "Active",
+      "slug": "installer",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "Lightweight native Windows installer, multi-app queue, and zero-idle update checker for the KerkenezDev suite."
+    },
+    {
       "repo": "KerkenezCalendar",
       "name": "Kerkenez Calendar",
       "section": "desktop",
