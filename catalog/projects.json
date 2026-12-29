@@ -30,11 +30,25 @@
       "readmeGroup": "suite"
     },
     {
+      "id": "gaming",
+      "title": "Gaming Utilities (KerkenezGaming)",
+      "siteTitle": "Gaming Utilities",
+      "gridCols": 3,
+      "readmeGroup": "suite"
+    },
+    {
       "id": "companions",
       "title": "Companion Apps & Engines",
       "siteTitle": "Companion Apps & Engines",
       "gridCols": 4,
       "readmeGroup": "companions"
+    }
+  ],
+  "monorepos": [
+    {
+      "repo": "KerkenezGaming",
+      "section": "gaming",
+      "catalogFile": "gaming-catalog.json"
     }
   ],
   "projects": [
@@ -143,16 +157,6 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "descriptionFallback": "3D multi-monitor spatial calibration & layout studio with DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open desk.v1.json protocol."
-    },
-    {
-      "repo": "KerkenezGaming",
-      "name": "Kerkenez Gaming",
-      "section": "specialized",
-      "status": "Active",
-      "slug": "gaming",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Windows 10, Windows 11",
-      "descriptionFallback": "Monorepo for Kerkenez gaming utilities on Windows (system-tray launcher, click-through party HUD timer overlay, optional native macro engine)."
     },
     {
       "repo": "KerkenezSnap",

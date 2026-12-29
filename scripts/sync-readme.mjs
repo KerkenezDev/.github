@@ -203,6 +203,144 @@ function validateInstallOverride(repo, install) {
   }
 }
 
+async function fetchRepoFileJson(org, repo, filePath) {
+  const encodedPath = filePath
+    .split("/")
+    .filter(Boolean)
+    .map(encodeURIComponent)
+    .join("/");
+  const url = `${API_BASE}/repos/${encodeURIComponent(org)}/${encodeURIComponent(
+    repo
+  )}/contents/${encodedPath}`;
+  const res = await fetch(url, {
+    headers: {
+      ...buildHeaders(),
+      Accept: "application/vnd.github.raw+json",
+    },
+  });
+  if (res.status === 404) {
+    return null;
+  }
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`GitHub API ${res.status} for ${url}: ${body.slice(0, 300)}`);
+  }
+  const text = await res.text();
+  return JSON.parse(text);
+}
+
+async function fetchRepoReleases(org, repo) {
+  const res = await fetchJson(
+    `${API_BASE}/repos/${encodeURIComponent(org)}/${encodeURIComponent(
+      repo
+    )}/releases?per_page=100`,
+    { allow404: true }
+  );
+  if (!res || !Array.isArray(res.data)) {
+    return [];
+  }
+  return res.data.filter((release) => release && !release.draft);
+}
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesAssetPattern(assetName, pattern) {
+  if (!assetName || !pattern) return false;
+  if (assetName.toLowerCase() === pattern.toLowerCase()) return true;
+  if (pattern.includes("*")) {
+    const re = new RegExp(`^${escapeRegex(pattern).replace(/\\\*/g, ".*")}$`, "i");
+    return re.test(assetName);
+  }
+  return false;
+}
+
+function releaseHasAsset(release, patterns) {
+  if (!Array.isArray(release?.assets) || release.assets.length === 0) return false;
+  return release.assets.some((asset) =>
+    patterns.some((pattern) => matchesAssetPattern(asset.name, pattern))
+  );
+}
+
+function matchSubprojectRelease(subproject, releases, { totalEnabledSubprojects = 1 } = {}) {
+  const nonDraftReleases = Array.isArray(releases) ? releases.filter((r) => r && !r.draft) : [];
+  const id = subproject.id;
+
+  if (id) {
+    const scopedRe = new RegExp(`^${escapeRegex(id)}-(v\\d.*)$`, "i");
+    for (const release of nonDraftReleases) {
+      const tag = String(release.tag_name || "");
+      const match = tag.match(scopedRe);
+      if (match) {
+        return match[1];
+      }
+    }
+  }
+
+  const patterns = [
+    subproject.install?.asset,
+    subproject.install?.executable,
+    subproject.asset,
+    subproject.executable,
+  ].filter(Boolean);
+
+  const monorepoReleases = nonDraftReleases.filter((release) =>
+    /^v\d/i.test(String(release.tag_name || ""))
+  );
+
+  if (patterns.length > 0) {
+    const matched = monorepoReleases.find((release) => releaseHasAsset(release, patterns));
+    return matched ? matched.tag_name : null;
+  }
+
+  if (totalEnabledSubprojects === 1) {
+    const matched = monorepoReleases.find(
+      (release) => Array.isArray(release.assets) && release.assets.length > 0
+    );
+    return matched ? matched.tag_name : null;
+  }
+
+  return null;
+}
+
+const TOOLCHAIN_STACK_MAP = {
+  dotnet: "C#",
+  rust: "Rust",
+  go: "Go",
+  python: "Python",
+  java: "Java",
+  node: "JavaScript",
+};
+
+function inferStackFromSubproject(subproject, repoLanguage) {
+  if (subproject.stackOverride) return subproject.stackOverride;
+  if (subproject.stack) return subproject.stack;
+  if (isPlainObject(subproject.toolchains)) {
+    for (const key of Object.keys(subproject.toolchains)) {
+      if (TOOLCHAIN_STACK_MAP[key]) {
+        return TOOLCHAIN_STACK_MAP[key];
+      }
+    }
+  }
+  return repoLanguage || "—";
+}
+
+function buildSubprojectUrl(org, repoName, repoData, subproject) {
+  if (subproject.url) return subproject.url;
+  const dir = subproject.dir || subproject.path;
+  if (dir) {
+    const branch = repoData?.default_branch || "main";
+    const encodedDir = String(dir)
+      .split("/")
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join("/");
+    return `https://github.com/${org}/${repoName}/tree/${encodeURIComponent(branch)}/${encodedDir}`;
+  }
+  return repoData?.html_url || `https://github.com/${org}/${repoName}`;
+}
+
 function validateCatalog(catalog) {
   if (!catalog || typeof catalog !== "object") {
     throw new Error("Catalog must be a JSON object.");
@@ -243,6 +381,43 @@ function validateCatalog(catalog) {
 
     if (project.install !== undefined) {
       validateInstallOverride(project.repo, project.install);
+    }
+  }
+
+  if (catalog.monorepos !== undefined) {
+    if (!Array.isArray(catalog.monorepos)) {
+      throw new Error("Catalog monorepos must be an array when provided.");
+    }
+    const monorepoRepos = new Set();
+    const allowedKeys = new Set(["repo", "section", "catalogFile"]);
+    for (const monorepo of catalog.monorepos) {
+      if (!isPlainObject(monorepo)) {
+        throw new Error("Every entry in monorepos[] must be an object.");
+      }
+      for (const key of Object.keys(monorepo)) {
+        if (!allowedKeys.has(key)) {
+          throw new Error(`Unknown monorepos[] key "${key}".`);
+        }
+      }
+      for (const reqKey of ["repo", "section", "catalogFile"]) {
+        if (!isNonEmptyString(monorepo[reqKey])) {
+          throw new Error(`Every entry in monorepos[] must define non-empty "${reqKey}".`);
+        }
+      }
+      if (monorepoRepos.has(monorepo.repo)) {
+        throw new Error(`Duplicate repo in monorepos[]: ${monorepo.repo}`);
+      }
+      if (repos.has(monorepo.repo)) {
+        throw new Error(
+          `Repo "${monorepo.repo}" cannot appear in both projects[] and monorepos[].`
+        );
+      }
+      if (!sectionIds.has(monorepo.section)) {
+        throw new Error(
+          `Unknown section "${monorepo.section}" for monorepo "${monorepo.repo}".`
+        );
+      }
+      monorepoRepos.add(monorepo.repo);
     }
   }
 }
@@ -299,7 +474,93 @@ async function resolveCatalog(catalog) {
     }
   );
 
-  const cataloged = new Set(catalog.projects.map((p) => p.repo));
+  const monorepos = Array.isArray(catalog.monorepos) ? catalog.monorepos : [];
+  const expandedMonorepoProjects = (
+    await mapWithConcurrency(monorepos, CONCURRENCY, async (monorepo) => {
+      const repoData = repoMap.get(monorepo.repo);
+      if (!repoData) {
+        throw new Error(
+          `Cataloged monorepo "${catalog.org}/${monorepo.repo}" was not found among public repos.`
+        );
+      }
+
+      const [manifest, releases] = await Promise.all([
+        fetchRepoFileJson(catalog.org, monorepo.repo, monorepo.catalogFile),
+        fetchRepoReleases(catalog.org, monorepo.repo),
+      ]);
+
+      if (manifest === null) {
+        warnings.push(
+          `${monorepo.repo}: ${monorepo.catalogFile} not found (falling back to repository entry).`
+        );
+        const latestRelease =
+          releases.find((r) => /^v\d/i.test(String(r.tag_name || ""))) || releases[0] || null;
+        return [
+          {
+            repo: monorepo.repo,
+            displayLabel: monorepo.repo,
+            section: monorepo.section,
+            status: "Active",
+            stack: repoData.language || "—",
+            description: (repoData.description || "").trim() || "—",
+            version: latestRelease?.tag_name || null,
+            url: repoData.html_url || `https://github.com/${catalog.org}/${monorepo.repo}`,
+          },
+        ];
+      }
+
+      const rawEntries = Array.isArray(manifest)
+        ? manifest
+        : Array.isArray(manifest?.projects)
+          ? manifest.projects
+          : Array.isArray(manifest?.subprojects)
+            ? manifest.subprojects
+            : null;
+      if (!rawEntries) {
+        throw new Error(
+          `Invalid monorepo catalog ${monorepo.repo}/${monorepo.catalogFile}: expected an array or an object with projects[] / subprojects[].`
+        );
+      }
+
+      const enabledEntries = rawEntries.filter((entry) => entry && entry.enabled !== false);
+      const repoDesc = (repoData.description || "").trim();
+
+      return enabledEntries.map((entry) => {
+        if (!isNonEmptyString(entry.id)) {
+          throw new Error(
+            `Invalid sub-project in ${monorepo.repo}/${monorepo.catalogFile}: missing non-empty id.`
+          );
+        }
+        const matchedVersion = matchSubprojectRelease(entry, releases, {
+          totalEnabledSubprojects: enabledEntries.length,
+        });
+        const description =
+          (
+            entry.descriptionOverride ||
+            entry.description ||
+            entry.descriptionFallback ||
+            repoDesc
+          ).trim() || "—";
+
+        return {
+          repo: monorepo.repo,
+          subproject: entry.id,
+          displayLabel: entry.name || entry.id,
+          section: monorepo.section,
+          status: entry.status || "Active",
+          stack: inferStackFromSubproject(entry, repoData.language),
+          description,
+          version: entry.versionOverride || matchedVersion || null,
+          url: buildSubprojectUrl(catalog.org, monorepo.repo, repoData, entry),
+        };
+      });
+    })
+  ).flat();
+
+  const cataloged = new Set([
+    ...catalog.projects.map((p) => p.repo),
+    ...monorepos.map((m) => m.repo),
+  ]);
   const excluded = new Set(catalog.excludedRepos || []);
   const uncatalogedRepos = publicRepos
     .filter((repo) => !repo.archived && !cataloged.has(repo.name) && !excluded.has(repo.name))
@@ -310,7 +571,7 @@ async function resolveCatalog(catalog) {
     org: catalog.org,
     website: catalog.website,
     sections: catalog.sections,
-    projects: resolvedProjects,
+    projects: [...resolvedProjects, ...expandedMonorepoProjects],
     warnings,
     uncatalogedRepos,
   };
@@ -326,7 +587,8 @@ function renderTable(projects) {
     "| :--- | :--- | :--- | :--- | :--- |",
   ];
   for (const project of projects) {
-    const link = `**[${project.repo}](${project.url})**`;
+    const label = project.displayLabel || project.repo;
+    const link = `**[${escapeTableCell(label)}](${project.url})**`;
     const stack = `\`${escapeTableCell(project.stack)}\``;
     const desc = escapeTableCell(project.description);
     const latest = project.version ? `\`${escapeTableCell(project.version)}\`` : "—";
@@ -397,9 +659,8 @@ async function main() {
   }
   if (resolved.warnings.length > 0) {
     summary.push(
-      `- **Missing GitHub descriptions (${resolved.warnings.length}):** ${resolved.warnings
-        .map((w) => `\`${w.split(":")[0]}\``)
-        .join(", ")}`
+      `- **Warnings (${resolved.warnings.length}):**`,
+      ...resolved.warnings.map((w) => `  - ${w}`)
     );
   }
 

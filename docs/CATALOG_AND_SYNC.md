@@ -107,6 +107,7 @@ Validated against `catalog/projects.schema.json`.
 | `excludedRepos` | Yes | Public repo names intentionally omitted from the catalog (e.g., `.github`, `KerkenezDev`, `KerkenezCalculator`). |
 | `sections` | Yes | Ordered array of section definitions (see below). |
 | `projects` | Yes | Ordered array of cataloged project entries (see below). |
+| `monorepos` | No | Optional array of monorepo repositories whose sub-projects are auto-expanded from an in-repo manifest (see below). |
 
 ### Section Fields (`sections[]`)
 
@@ -173,6 +174,32 @@ Only genuine exceptions specify `install` in `catalog/projects.json` — current
   }
 }
 ```
+
+### Monorepo Expansion (`monorepos[]`)
+
+Monorepo repositories such as `KerkenezGaming` are listed under `monorepos[]` instead of flat `projects[]`. Sync scripts automatically expand each enabled sub-project into its target section and exclude the monorepo from uncataloged-repo warnings.
+
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `repo` | Yes | Exact GitHub repository name (unique, must not also appear in `projects[]`). |
+| `section` | Yes | Must match a `sections[].id` (e.g., `"gaming"`). |
+| `catalogFile` | Yes | Repo-relative path to the generated JSON manifest (e.g., `"gaming-catalog.json"`). |
+
+#### In-Repo Manifest Format
+The referenced `catalogFile` may be a JSON array or an object with `projects[]` / `subprojects[]`. Entries with `enabled: false` are skipped. Common fields per entry:
+- `id` (required): unique lowercase sub-project identifier matching scoped release tags (`<id>-v*`).
+- `name`: display label shown in `profile/README.md` (defaults to `id`).
+- `dir` (or `path`): sub-project folder used to link directly to `/tree/<default_branch>/<dir>`.
+- `status`, `stack` (or `toolchains` inference), `description`, `enabled`, and optional `install` metadata.
+
+#### Release Matching Rules
+`scripts/sync-readme.mjs` fetches `GET /repos/<org>/<repo>/releases?per_page=100` (ignoring drafts) and resolves each sub-project's version as follows:
+1. **Scoped release first:** Latest non-draft release matching `<id>-v<semver>` (prefix `<id>-` stripped for display, e.g., `genshin-overlay-v1.1.0` → `v1.1.0`).
+2. **Monorepo fallback:** Latest non-draft `v<semver>` release whose assets match the sub-project's `install.asset` / `install.executable` / `asset` / `executable` (or, when the monorepo has only one enabled sub-project and no asset hint, the latest non-draft `v*` release with assets).
+3. **Otherwise:** `—` (so unreleased sub-projects never inherit another tool's release tag).
+
+#### Missing Manifest Fallback
+If `catalogFile` returns HTTP `404` (e.g., before the monorepo's generator workflow publishes it), `sync-readme.mjs` logs a warning and renders a single temporary repository-level row under `section` using the latest monorepo `v*` release so scheduled syncs remain green.
 
 ---
 

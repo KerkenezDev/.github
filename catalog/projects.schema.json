@@ -199,6 +199,29 @@
           }
         }
       }
+    },
+    "monorepos": {
+      "type": "array",
+      "description": "Optional list of monorepo repositories whose sub-projects are auto-expanded from an in-repo catalog manifest.",
+      "items": {
+        "type": "object",
+        "required": ["repo", "section", "catalogFile"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "catalogFile": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }
