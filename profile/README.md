@@ -44,7 +44,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | :--- | :--- | :--- | :--- | :--- |
 | **[KerkenezDesk](https://github.com/KerkenezDev/KerkenezDesk)** | `C#` | 3D multi-monitor spatial calibration & layout studio for Windows — DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open desk.v1.json spatial protocol. | `v1.0.1` | Active |
 | **[KerkenezSnap](https://github.com/KerkenezDev/KerkenezSnap)** | `C++` | Lightweight, zero-daemon Windows 10/11 screenshot, markup, WinRT OCR text extractor, and GPU screen recorder in C++20 (~740 KB standalone EXE). Drop-in OEM+ Snipping Tool replacement with auto Light/Dark Fluent UI, HDR tonemapping, swapchain-free overlay, and ms-screenclip integration. | `v0.2.2` | Open Beta |
-| **[KerkenezWindow](https://github.com/KerkenezDev/KerkenezWindow)** | `Rust` | Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 — pure Rust, Win32, Direct2D/DirectComposition, and open KerkenezDesk desk.v1.json integration (<1 MB idle). | `v0.2.1` | Open Beta |
+| **[KerkenezWindow](https://github.com/KerkenezDev/KerkenezWindow)** | `Rust` | Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 — pure Rust, Win32, Direct2D/DirectComposition, and open KerkenezDesk desk.v1.json integration (<1 MB idle). | `v0.2.2` | Open Beta |
 | **[KerkenezSound](https://github.com/KerkenezDev/KerkenezSound)** | `Rust` | Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator. | `v0.1.1` | Open Beta |
 | **[KerkenezSpeech](https://github.com/KerkenezDev/KerkenezSpeech)** | `Rust` | Ultra-lightweight native Rust always-on Windows system-tray voice keyboard daemon (<100 KB idle) powered by local streaming Nemotron ASR via on-demand Sherpa-ONNX worker. | `v0.1.1` | Open Beta |
 | **[KerkenezVault](https://github.com/KerkenezDev/KerkenezVault)** | `C#` | Lightweight native Windows system-tray password vault built with .NET 10 NativeAOT, Win32 Acrylic & Fluent Reveal UI, Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support, and Windows Hello TPM sealing. | `v0.1.1` | Open Beta |
@@ -54,7 +54,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 
 | Project | Stack | Description | Latest | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **[KerkenezGaming](https://github.com/KerkenezDev/KerkenezGaming)** | `C#` | Monorepo for Kerkenez gaming utilities on Windows. | `v1.0.1` | Active |
+| **[Genshin Overlay & Launcher](https://github.com/KerkenezDev/KerkenezGaming/tree/main/GenshinOverlay%26Launcher)** | `C#` | Lightweight system-tray launcher, click-through party HUD timer overlay, and optional native macro engine for Genshin Impact. | `v1.0.2` | Active |
 
 ---
 
