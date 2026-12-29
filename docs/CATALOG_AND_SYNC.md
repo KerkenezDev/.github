@@ -22,7 +22,7 @@ flowchart LR
 
   subgraph SITE["KerkenezDev/KerkenezDev Actions"]
     SYNC_SITE["scripts/sync-site.mjs<br/>(every 6h / dispatch / manual)"]
-    PUBLIC["public/<br/>index.html, llms.txt,<br/>_redirects, sitemap.xml"]
+    PUBLIC["public/<br/>index.html, llms.txt, releases.json,<br/>_redirects, sitemap.xml"]
   end
 
   CF["Cloudflare Workers Builds<br/>(kerkenez.dev)"]
@@ -71,7 +71,7 @@ Follow this checklist whenever a new project joins the organization:
    ```powershell
    gh repo edit KerkenezDev/KerkenezExample --description "Short, accurate summary of the app."
    ```
-3. **Publish a GitHub Release** (when ready) so the version pill updates automatically from `/releases/latest`.
+3. **Publish a GitHub Release** (when ready) so the version pill and `https://kerkenez.dev/releases.json` manifest update automatically from `/releases/latest`.
 4. **Register the repo in `catalog/projects.json`** inside the appropriate section (`core`, `desktop`, `specialized`, or `companions`), providing:
    - `repo`, `name`, `section`, `status`, `slug`, `applicationCategory`, `operatingSystem`, `descriptionFallback`.
    - Keep `descriptionFallback` populated even when GitHub's description is set, as a safety net.
@@ -89,6 +89,7 @@ Follow this checklist whenever a new project joins the organization:
    npm run sync:check:local
    ```
    - To exclude a repo intentionally (meta repos, experiments, jokes), add its name to `excludedRepos` in `catalog/projects.json` instead of `projects`.
+   - Every cataloged project is automatically exposed in `https://kerkenez.dev/releases.json` for in-app update checks (integration guide: `KerkenezDev/KerkenezDev/docs/RELEASES_API.md`).
 
 ---
 

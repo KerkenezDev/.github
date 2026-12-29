@@ -25,7 +25,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | :--- | :--- | :--- | :--- | :--- |
 | **[KerkenezMail](https://github.com/KerkenezDev/KerkenezMail)** | `C#` | Native Win32/.NET 10 Windows email client with full IMAP/SMTP, AES-256-GCM encrypted SQLite cache, <5MB tray daemon, and optional local/cloud AI. | `v1.3.0` | Active |
 | **[KerkenezNews](https://github.com/KerkenezDev/KerkenezNews)** | `C#` | Local-first native Windows RSS/Atom news reader (.NET 10) with zero telemetry, on-device recommendations, companion CLI (knews), and optional local/cloud AI summaries. | `v1.2.2` | Active |
-| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | `C#` | Lightweight native Windows KDE Connect daemon (<8 MB idle footprint) in pure .NET 10 with zero external dependencies, split daemon/UI architecture, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.3.1` | Active |
+| **[KerkenezConnect](https://github.com/KerkenezDev/KerkenezConnect)** | `C#` | Lightweight native Windows KDE Connect daemon (<8 MB idle footprint) in pure .NET 10 with zero external dependencies, split daemon/UI architecture, SMS, notifications, clipboard sync, and Explorer Send-To sharing. | `v1.3.2` | Active |
 
 #### Main Desktop Suite (Open Beta)
 
@@ -33,7 +33,7 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | :--- | :--- | :--- | :--- | :--- |
 | **[KerkenezCalendar](https://github.com/KerkenezDev/KerkenezCalendar)** | `C#` | Fast, lightweight native Windows desktop calendar (.NET 10) with mail account sync, agenda planner, reminders, and sub-MB background system-tray daemon alongside KerkenezMail. | `v0.6.0` | Open Beta |
 | **[KerkenezTicket](https://github.com/KerkenezDev/KerkenezTicket)** | `C#` | Local, zero-telemetry, DPAPI-encrypted ticket and issue tracking desktop application and CLI tailored specifically for solo developers and independent software engineers. | `v0.3.1` | Open Beta |
-| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | `C++` | Ultra-lightweight, pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets) | `v0.6.0` | Open Beta |
+| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | `C++` | Ultra-lightweight, pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets) | `v0.6.1` | Open Beta |
 | **[KerkenezMental](https://github.com/KerkenezDev/KerkenezMental)** | `C#` | Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline IQ4_XS evaluation, and zero-PII coded telemetry reflection. | `v0.2.0` | Open Beta |
 | **[KerkenezMusic](https://github.com/KerkenezDev/KerkenezMusic)** | `C#` | Native Windows desktop music player with a headless playback daemon, local Windows Media Foundation sonic DSP, and zero-cloud algorithmic Daily Mixes. | `v0.2.0` | Open Beta |
 | **[KerkenezUninstaller](https://github.com/KerkenezDev/KerkenezUninstaller)** | `C#` | Native Win32/.NET 10 Windows uninstaller with 3-tier leftover scanning, Quarantine Vault backups, Hunter Mode, SCM/firewall/shell extension cleanup, and opt-in CLI & MCP server (kuni). | `v0.2.0` | Open Beta |
