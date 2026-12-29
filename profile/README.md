@@ -32,8 +32,8 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 | Project | Stack | Description | Latest | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **[KerkenezCalendar](https://github.com/KerkenezDev/KerkenezCalendar)** | `C#` | Fast, lightweight native Windows desktop calendar (.NET 10) with mail account sync, agenda planner, reminders, and sub-MB background system-tray daemon alongside KerkenezMail. | `v0.6.0` | Open Beta |
-| **[KerkenezTicket](https://github.com/KerkenezDev/KerkenezTicket)** | `C#` | Local, zero-telemetry, DPAPI-encrypted ticket and issue tracking desktop application and CLI tailored specifically for solo developers and independent software engineers. | `v0.3.1` | Open Beta |
-| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | `C++` | Ultra-lightweight, pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets) | `v0.6.1` | Open Beta |
+| **[KerkenezTicket](https://github.com/KerkenezDev/KerkenezTicket)** | `C#` | Local, zero-telemetry, DPAPI-encrypted ticket and issue tracking desktop application and CLI tailored specifically for solo developers and independent software engineers. | `v0.3.2` | Open Beta |
+| **[KerkenezPeripheral](https://github.com/KerkenezDev/KerkenezPeripheral)** | `C++` | Ultra-lightweight, pure Win32 native battery monitor and system tray companion for Razer wireless peripherals (mice and headsets) | `v0.6.2` | Open Beta |
 | **[KerkenezMental](https://github.com/KerkenezDev/KerkenezMental)** | `C#` | Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline IQ4_XS evaluation, and zero-PII coded telemetry reflection. | `v0.2.0` | Open Beta |
 | **[KerkenezMusic](https://github.com/KerkenezDev/KerkenezMusic)** | `C#` | Native Windows desktop music player with a headless playback daemon, local Windows Media Foundation sonic DSP, and zero-cloud algorithmic Daily Mixes. | `v0.2.0` | Open Beta |
 | **[KerkenezUninstaller](https://github.com/KerkenezDev/KerkenezUninstaller)** | `C#` | Native Win32/.NET 10 Windows uninstaller with 3-tier leftover scanning, Quarantine Vault backups, Hunter Mode, SCM/firewall/shell extension cleanup, and opt-in CLI & MCP server (kuni). | `v0.2.0` | Open Beta |
@@ -42,14 +42,14 @@ High-performance, platform-native Windows utilities engineered for zero bloat, m
 
 | Project | Stack | Description | Latest | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **[KerkenezDesk](https://github.com/KerkenezDev/KerkenezDesk)** | `C#` | 3D multi-monitor spatial calibration & layout studio for Windows — DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open desk.v1.json spatial protocol. | `v1.0.0` | Active |
+| **[KerkenezDesk](https://github.com/KerkenezDev/KerkenezDesk)** | `C#` | 3D multi-monitor spatial calibration & layout studio for Windows — DirectX 11 CAD, ChArUco photo-based 3D pose solver, and open desk.v1.json spatial protocol. | `v1.0.1` | Active |
 | **[KerkenezGaming](https://github.com/KerkenezDev/KerkenezGaming)** | `C#` | Monorepo for Kerkenez gaming utilities on Windows. | `v1.0.0` | Active |
 | **[KerkenezSnap](https://github.com/KerkenezDev/KerkenezSnap)** | `C++` | Lightweight, zero-daemon Windows 10/11 screenshot, markup, WinRT OCR text extractor, and GPU screen recorder in C++20 (~740 KB standalone EXE). Drop-in OEM+ Snipping Tool replacement with auto Light/Dark Fluent UI, HDR tonemapping, swapchain-free overlay, and ms-screenclip integration. | `v0.2.1` | Open Beta |
 | **[KerkenezWindow](https://github.com/KerkenezDev/KerkenezWindow)** | `Rust` | Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 — pure Rust, Win32, Direct2D/DirectComposition, and open KerkenezDesk desk.v1.json integration (<1 MB idle). | `v0.2.0` | Open Beta |
 | **[KerkenezSound](https://github.com/KerkenezDev/KerkenezSound)** | `Rust` | Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator. | `v0.1.0` | Open Beta |
 | **[KerkenezSpeech](https://github.com/KerkenezDev/KerkenezSpeech)** | `Rust` | Ultra-lightweight native Rust always-on Windows system-tray voice keyboard daemon (<100 KB idle) powered by local streaming Nemotron ASR via on-demand Sherpa-ONNX worker. | `v0.1.0` | Open Beta |
-| **[KerkenezVault](https://github.com/KerkenezDev/KerkenezVault)** | `C#` | Lightweight native Windows system-tray password vault built with .NET 10 NativeAOT, Win32 Acrylic & Fluent Reveal UI, Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support, and Windows Hello TPM sealing. | `v0.1.0` | Open Beta |
-| **[KerkenezVoice](https://github.com/KerkenezDev/KerkenezVoice)** | `C#` | Offline native Windows desktop text-to-speech (TTS) studio (.NET 10) powered by Kokoro-82M, ONNX Runtime, pure C# DSP effects, voice blending, and SRT export. | — | Open Beta |
+| **[KerkenezVault](https://github.com/KerkenezDev/KerkenezVault)** | `C#` | Lightweight native Windows system-tray password vault built with .NET 10 NativeAOT, Win32 Acrylic & Fluent Reveal UI, Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support, and Windows Hello TPM sealing. | `v0.1.1` | Open Beta |
+| **[KerkenezVoice](https://github.com/KerkenezDev/KerkenezVoice)** | `C#` | Offline native Windows desktop text-to-speech (TTS) studio (.NET 10) powered by Kokoro-82M, ONNX Runtime, pure C# DSP effects, voice blending, and SRT export. | `v0.0.3` | Open Beta |
 
 ---
 
