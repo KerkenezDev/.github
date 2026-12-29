@@ -106,7 +106,13 @@
       "slug": "mental",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "descriptionFallback": "Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline IQ4_XS evaluation, and zero-PII coded telemetry reflection."
+      "descriptionFallback": "Calm, local-first Windows journaling app with encrypted SQLite drop-box capture, offline IQ4_XS evaluation, and zero-PII coded telemetry reflection.",
+      "install": {
+        "processNames": [
+          "KerkenezMental.exe",
+          "KerkenezMental.App.exe"
+        ]
+      }
     },
     {
       "repo": "KerkenezMusic",
@@ -166,7 +172,12 @@
       "slug": "window",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 11",
-      "descriptionFallback": "Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 with Win32, Direct2D/DirectComposition, and desk.v1.json integration (<1 MB idle)."
+      "descriptionFallback": "Native fused window groups and 3D multi-monitor cursor bridge for Windows 11 with Win32, Direct2D/DirectComposition, and desk.v1.json integration (<1 MB idle).",
+      "install": {
+        "recommendations": [
+          "desk-profile"
+        ]
+      }
     },
     {
       "repo": "KerkenezSound",
@@ -176,7 +187,17 @@
       "slug": "sound",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Windows 11",
-      "descriptionFallback": "Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator."
+      "descriptionFallback": "Clean-room pure-Rust Windows 11 spatial audio engine, CompositeFX APO, Gardner hybrid HeSuVi HRIR convolver, pill OSD, and DX12 configurator.",
+      "install": {
+        "processNames": [
+          "KerkenezSound.exe",
+          "KerkenezSoundUI.exe"
+        ],
+        "requiresElevation": true,
+        "recommendations": [
+          "desk-profile"
+        ]
+      }
     },
     {
       "repo": "KerkenezSpeech",
@@ -196,7 +217,10 @@
       "slug": "vault",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "descriptionFallback": "Lightweight native Windows system-tray password vault (.NET 10 NativeAOT) with Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support and Windows Hello TPM sealing."
+      "descriptionFallback": "Lightweight native Windows system-tray password vault (.NET 10 NativeAOT) with Bitwarden/Vaultwarden & KeePass (.kdbx 4.x) support and Windows Hello TPM sealing.",
+      "install": {
+        "requiresDotNet": null
+      }
     },
     {
       "repo": "KerkenezVoice",

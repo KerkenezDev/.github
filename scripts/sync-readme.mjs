@@ -87,6 +87,122 @@ async function mapWithConcurrency(items, limit, fn) {
   return results;
 }
 
+const INSTALL_OVERRIDE_KEYS = new Set([
+  "supported",
+  "packageType",
+  "asset",
+  "executable",
+  "shortcutName",
+  "defaultDirName",
+  "uninstallKey",
+  "processNames",
+  "requiresDotNet",
+  "requiresElevation",
+  "minWindowsBuild",
+  "cli",
+  "recommendations",
+]);
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.length > 0;
+}
+
+function validateInstallOverride(repo, install) {
+  if (!isPlainObject(install)) {
+    throw new Error(`Invalid install override for repo "${repo}": must be an object.`);
+  }
+
+  for (const key of Object.keys(install)) {
+    if (!INSTALL_OVERRIDE_KEYS.has(key)) {
+      throw new Error(`Unknown install override key "${key}" for repo "${repo}".`);
+    }
+  }
+
+  if (install.supported !== undefined && typeof install.supported !== "boolean") {
+    throw new Error(`install.supported for repo "${repo}" must be a boolean.`);
+  }
+  if (
+    install.packageType !== undefined &&
+    install.packageType !== null &&
+    install.packageType !== "exe" &&
+    install.packageType !== "zip"
+  ) {
+    throw new Error(`install.packageType for repo "${repo}" must be "exe", "zip", or null.`);
+  }
+  if (install.asset !== undefined && install.asset !== null && !isNonEmptyString(install.asset)) {
+    throw new Error(`install.asset for repo "${repo}" must be a non-empty string or null.`);
+  }
+  for (const strKey of ["executable", "shortcutName", "defaultDirName", "uninstallKey"]) {
+    if (install[strKey] !== undefined && !isNonEmptyString(install[strKey])) {
+      throw new Error(`install.${strKey} for repo "${repo}" must be a non-empty string.`);
+    }
+  }
+  if (install.processNames !== undefined) {
+    if (
+      !Array.isArray(install.processNames) ||
+      install.processNames.length === 0 ||
+      !install.processNames.every(isNonEmptyString) ||
+      new Set(install.processNames).size !== install.processNames.length
+    ) {
+      throw new Error(
+        `install.processNames for repo "${repo}" must be a non-empty array of unique non-empty strings.`
+      );
+    }
+  }
+  if (
+    install.requiresDotNet !== undefined &&
+    install.requiresDotNet !== null &&
+    !isNonEmptyString(install.requiresDotNet)
+  ) {
+    throw new Error(
+      `install.requiresDotNet for repo "${repo}" must be a non-empty string or null.`
+    );
+  }
+  if (install.requiresElevation !== undefined && typeof install.requiresElevation !== "boolean") {
+    throw new Error(`install.requiresElevation for repo "${repo}" must be a boolean.`);
+  }
+  if (
+    install.minWindowsBuild !== undefined &&
+    install.minWindowsBuild !== null &&
+    (!Number.isInteger(install.minWindowsBuild) || install.minWindowsBuild < 1)
+  ) {
+    throw new Error(
+      `install.minWindowsBuild for repo "${repo}" must be a positive integer or null.`
+    );
+  }
+  if (install.cli !== undefined && install.cli !== null) {
+    if (!isPlainObject(install.cli)) {
+      throw new Error(`install.cli for repo "${repo}" must be an object or null.`);
+    }
+    const cliAllowed = new Set(["asset", "executable", "label"]);
+    for (const key of Object.keys(install.cli)) {
+      if (!cliAllowed.has(key)) {
+        throw new Error(`Unknown install.cli key "${key}" for repo "${repo}".`);
+      }
+    }
+    for (const reqKey of ["asset", "executable", "label"]) {
+      if (!isNonEmptyString(install.cli[reqKey])) {
+        throw new Error(`install.cli.${reqKey} for repo "${repo}" must be a non-empty string.`);
+      }
+    }
+  }
+  if (install.recommendations !== undefined) {
+    if (
+      !Array.isArray(install.recommendations) ||
+      !install.recommendations.every(isNonEmptyString) ||
+      new Set(install.recommendations).size !== install.recommendations.length
+    ) {
+      throw new Error(
+        `install.recommendations for repo "${repo}" must be an array of unique non-empty strings.`
+      );
+    }
+  }
+}
+
 function validateCatalog(catalog) {
   if (!catalog || typeof catalog !== "object") {
     throw new Error("Catalog must be a JSON object.");
@@ -123,6 +239,10 @@ function validateCatalog(catalog) {
 
     if (!sectionIds.has(project.section)) {
       throw new Error(`Unknown section "${project.section}" for repo "${project.repo}".`);
+    }
+
+    if (project.install !== undefined) {
+      validateInstallOverride(project.repo, project.install);
     }
   }
 }

@@ -75,6 +75,7 @@ Follow this checklist whenever a new project joins the organization:
 4. **Register the repo in `catalog/projects.json`** inside the appropriate section (`core`, `desktop`, `specialized`, or `companions`), providing:
    - `repo`, `name`, `section`, `status`, `slug`, `applicationCategory`, `operatingSystem`, `descriptionFallback`.
    - Keep `descriptionFallback` populated even when GitHub's description is set, as a safety net.
+   - Standard Windows apps need **zero `install` fields** — `scripts/sync-site.mjs` auto-derives install metadata into `releases.json` (only add `install` for genuine exceptions; see [Optional Install Overrides](#optional-install-overrides-projectsinstall)).
 5. **Run the local check & sync** in this repo:
    ```powershell
    $env:GITHUB_TOKEN = gh auth token
@@ -132,6 +133,46 @@ Validated against `catalog/projects.schema.json`.
 | `descriptionOverride` | No | Forces a custom description instead of the live GitHub repo description. |
 | `stackOverride` | No | Forces a custom stack label instead of GitHub's detected primary `language`. |
 | `versionOverride` | No | Forces a custom version tag instead of the latest GitHub Release `tag_name`. |
+| `install` | No | Overrides-only installer metadata for `releases.json` / Kerkenez Installer. Omit for standard Windows apps (see below). |
+
+### Optional Install Overrides (`projects[].install`)
+
+`scripts/sync-site.mjs` auto-derives the full `install` object in `https://kerkenez.dev/releases.json` from `repo`, `name`, `section`, `stack`, `operatingSystem`, and live GitHub Release assets. Standard Windows apps omit `install` completely so adding a new app requires zero extra boilerplate.
+
+All properties inside `projects[].install` are optional:
+
+| Field | Type | Default Auto-Derivation Rule |
+| :--- | :--- | :--- |
+| `supported` | `boolean` | `true` when `section !== "companions"` and `operatingSystem` does not match `/android/i`; otherwise `false`. |
+| `packageType` | `"exe" \| "zip" \| null` | Auto-detected from `latest.assets` (`null` when unreleased or no matching asset). |
+| `asset` | `string \| null` | Exact filename or `*` glob; defaults to `<Repo>.exe` (case-insensitive) → single non-CLI `.exe` (excluding `^k[a-z0-9-]+\.exe$`) → Windows `.zip` (`*-win-x64.zip` / `*-win64.zip` / `<Repo>*.zip`). |
+| `executable` | `string` | Matched `.exe` filename, or `<Repo>.exe` for `.zip` packages / unreleased repos. |
+| `shortcutName` | `string` | `project.name`. |
+| `defaultDirName` | `string` | `project.repo`. |
+| `uninstallKey` | `string` | `project.repo` (registry key under `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\<uninstallKey>`). |
+| `processNames` | `string[]` | `[executable]` (non-empty unique list when overridden). |
+| `requiresDotNet` | `string \| null` | `"10.0-desktop"` when `stack === "C#"`, else `null`. |
+| `requiresElevation` | `boolean` | `false`. |
+| `minWindowsBuild` | `integer \| null` | `22000` when `operatingSystem === "Windows 11"`, else `null`. |
+| `cli` | `{ asset, executable, label } \| null` | Auto-detected secondary `^k[a-z0-9-]+\.exe$` asset distinct from `executable` (`label: "<stem> CLI"`), or `null` to disable. |
+| `recommendations` | `string[]` | `[]` (declarative checks such as `"desk-profile"`). |
+
+Only genuine exceptions specify `install` in `catalog/projects.json` — currently:
+- `KerkenezVault`: `requiresDotNet: null` (.NET 10 NativeAOT single binary).
+- `KerkenezMental`: multi-exe `processNames` (`KerkenezMental.exe`, `KerkenezMental.App.exe`).
+- `KerkenezWindow`: `recommendations: ["desk-profile"]`.
+- `KerkenezSound`: multi-exe `processNames` (`KerkenezSound.exe`, `KerkenezSoundUI.exe`), `requiresElevation: true`, `recommendations: ["desk-profile"]`.
+
+```json
+{
+  "repo": "KerkenezVault",
+  "name": "Kerkenez Vault",
+  "...": "...",
+  "install": {
+    "requiresDotNet": null
+  }
+}
+```
 
 ---
 

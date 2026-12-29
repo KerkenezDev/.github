@@ -108,6 +108,94 @@
           "versionOverride": {
             "type": "string",
             "minLength": 1
+          },
+          "install": {
+            "type": "object",
+            "description": "Optional overrides-only installer metadata for Kerkenez Installer / releases.json. Omit for standard Windows apps so sync-site.mjs auto-derives defaults.",
+            "additionalProperties": false,
+            "properties": {
+              "supported": {
+                "type": "boolean"
+              },
+              "packageType": {
+                "type": ["string", "null"],
+                "enum": ["exe", "zip", null]
+              },
+              "asset": {
+                "type": ["string", "null"],
+                "minLength": 1
+              },
+              "executable": {
+                "type": "string",
+                "minLength": 1
+              },
+              "shortcutName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "defaultDirName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uninstallKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "processNames": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "requiresDotNet": {
+                "type": ["string", "null"],
+                "minLength": 1
+              },
+              "requiresElevation": {
+                "type": "boolean"
+              },
+              "minWindowsBuild": {
+                "type": ["integer", "null"],
+                "minimum": 1
+              },
+              "cli": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "required": ["asset", "executable", "label"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "asset": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "executable": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "recommendations": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
           }
         }
       }
