@@ -113,6 +113,16 @@
       "descriptionFallback": "Local, zero-telemetry, DPAPI-encrypted ticket & issue tracker desktop app and CLI tailored for solo developers."
     },
     {
+      "repo": "KerkenezConverter",
+      "name": "Kerkenez Converter",
+      "section": "desktop",
+      "status": "Open Beta",
+      "slug": "converter",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "descriptionFallback": "A fast, local-first Windows desktop app and CLI for converting, compressing, OCR-ing, and transforming images, PDFs, audio, video, and data—replacing shady online converters for good."
+    },
+    {
       "repo": "KerkenezPeripheral",
       "name": "Kerkenez Peripheral",
       "section": "desktop",
